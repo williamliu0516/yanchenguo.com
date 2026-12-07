@@ -1,0 +1,10 @@
+.saved-note{padding:10px 7%;border-top:1px solid #ded2db;background:#eee7ed;color:#69556d;font:13px/1.6 var(--sans)}
+.product:nth-child(3n + 1) .product-art{border-radius:3px 3px 46% 3px}
+.product:nth-child(3n + 2) .product-art{border-radius:45% 45% 3px 3px}
+.product:nth-child(3n) .product-art{border-radius:2px;background:linear-gradient(145deg,var(--bg),#f1ece7)}
+.product:nth-child(3n + 1) .product-art svg{transform:rotate(-3deg)}
+.product:nth-child(3n) .product-art svg{transform:rotate(2deg) scale(.94)}
+.product-art:hover svg{transform:translateY(-7px) rotate(0deg)!important}
+.product-desc{font-size:14px}.product-meta .tag{font-size:12px;letter-spacing:1px}
+.archive-page>p{font-family:var(--sans);font-size:16px;line-height:1.8}
+@media(max-width:430px){.saved-note{padding:10px 6%;font-size:12px}.product-desc{font-size:14px}}
