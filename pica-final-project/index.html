@@ -25,22 +25,29 @@
   <script src="../assets/js/vendor/lenis.min.js" defer></script>
   <script src="../assets/js/main.js" defer></script>
   <style>
-    .pj-ai .ai-tool { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 20px; margin-bottom: clamp(40px, 5vw, 72px); }
-    .pj-ai .ai-tool-text { grid-column: 1 / span 4; }
+    .pj-ai .ai-tool { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: clamp(10px, 1.2vw, 18px); margin-bottom: clamp(48px, 6vw, 88px); }
+    .pj-ai .ai-tool-text { grid-column: 1 / span 4; grid-row: 1 / span 2; align-self: start; position: sticky; top: 96px; }
     .pj-ai .ai-grid { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); align-content: start; }
+    .pj-ai .ai-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .pj-ai .ai-shot--wide { grid-column: 1 / -1; }
-    .pj-ai .ai-tool--text-only .ai-tool-text { grid-column: 1 / span 8; }
     .pj-ai .ai-tool--text-only { margin-bottom: 0; }
+    .pj-ai .ai-tool--text-only .ai-tool-text { grid-column: 1 / span 8; position: static; }
     .pj-ai .ai-tool-name { margin: 0 0 12px; font-family: var(--display); font-weight: 700; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.15; }
     .pj-ai .ai-tool-text p { margin: 0; color: var(--muted); font-size: clamp(15px, 1.15vw, 17px); line-height: 1.6; }
     .pj-ai .ph { height: auto; background: #111; }
     .pj-ai .ph img { display: block; width: 100%; height: auto; transition: transform 1.2s var(--ease); }
     .pj-ai .ph:hover img { transform: scale(1.03); }
+    .pj-ai .ai-grid > .ai-shot:not(.ai-shot--wide):not(.ai-shot--fit) img { height: 100%; object-fit: cover; }
+    .pj-ai .ai-shot--fit { aspect-ratio: 1 / 1; background: #f6f6f8; }
+    .pj-ai .ai-shot--fit img { height: 100%; object-fit: contain; padding: 6%; }
+    .pj-ai .ph-chip { font-size: 13px; padding: 5px 11px; left: 10px; top: 10px; }
     @media (max-width: 860px) {
-      .pj-ai .ai-tool-text, .pj-ai .ai-grid, .pj-ai .ai-tool--text-only .ai-tool-text { grid-column: 1 / -1; }
+      .pj-ai .ai-tool-text, .pj-ai .ai-grid, .pj-ai .ai-tool--text-only .ai-tool-text { grid-column: 1 / -1; grid-row: auto; position: static; }
     }
     @media (max-width: 560px) {
       .pj-ai .ai-grid { grid-template-columns: 1fr; }
+      .pj-ai .ai-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .pj-ai .ph-chip { font-size: 11px; padding: 4px 8px; left: 6px; top: 6px; }
     }
   </style>
 </head>
@@ -129,50 +136,97 @@
     </a>
   </section>
 
-  <!-- AI usage：Hunyuan 3D 和 Tripo 3D 生成 3D 模型的截图 -->
+  <!-- AI usage：Gemini 草图/渲染 → Tripo 3D（不理想）→ 混元 3D；Codex 绑定和脚本 -->
   <section class="pj-chapter pj-ai" id="ai-usage" aria-labelledby="ai-usage-title">
     <div class="pj-ch-head" data-reveal>
       <h2 class="pj-ch-title" id="ai-usage-title">AI Usage</h2>
-      <span class="pj-ch-no mono">3D models · Scripting</span>
+      <span class="pj-ch-no mono">Concept · 3D models · Scripting</span>
     </div>
 
     <div class="ai-tool">
       <div class="ai-tool-text" data-reveal>
-        <h3 class="ai-tool-name">Tencent Hunyuan 3D</h3>
-        <p>We used Tencent Hunyuan 3D to generate 3D models from our images, including the iridescent shell fragment, the tentacle forms and the humanoid figure.</p>
-      </div>
-      <div class="ai-grid ai-grid--3">
-        <button class="ph ai-shot ai-shot--wide" type="button" data-zoom="../assets/img/pica/ai/hunyuan-01-xl.webp" data-zoom-title="Tencent Hunyuan 3D — Shell fragment" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tencent Hunyuan 3D — Shell fragment">
-          <img src="../assets/img/pica/ai/hunyuan-01.webp" srcset="../assets/img/pica/ai/hunyuan-01.webp 1600w, ../assets/img/pica/ai/hunyuan-01-xl.webp 2934w" sizes="(min-width: 860px) 46vw, 100vw" width="2934" height="1500" alt="Tencent Hunyuan 3D Studio generating an iridescent shell fragment model from an image" loading="lazy" decoding="async">
-        </button>
-        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/hunyuan-02-xl.webp" data-zoom-title="Tencent Hunyuan 3D — Tentacle forms" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tencent Hunyuan 3D — Tentacle forms">
-          <img src="../assets/img/pica/ai/hunyuan-02.webp" srcset="../assets/img/pica/ai/hunyuan-02.webp 1600w, ../assets/img/pica/ai/hunyuan-02-xl.webp 2932w" sizes="(min-width: 860px) 46vw, 100vw" width="2932" height="1484" alt="Tencent Hunyuan 3D Studio showing a generated model of long flowing tentacle strands" loading="lazy" decoding="async">
-        </button>
-        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/hunyuan-03-xl.webp" data-zoom-title="Tencent Hunyuan 3D — Humanoid figure" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tencent Hunyuan 3D — Humanoid figure">
-          <img src="../assets/img/pica/ai/hunyuan-03.webp" srcset="../assets/img/pica/ai/hunyuan-03.webp 1600w, ../assets/img/pica/ai/hunyuan-03-xl.webp 2521w" sizes="(min-width: 860px) 46vw, 100vw" width="2521" height="1280" alt="Tencent Hunyuan 3D Studio showing a generated humanoid figure in a T-pose" loading="lazy" decoding="async">
-        </button>
-      </div>
-    </div>
-
-    <div class="ai-tool">
-      <div class="ai-tool-text" data-reveal>
-        <h3 class="ai-tool-name">Tripo 3D</h3>
-        <p>Tripo 3D also helped with generating 3D models, including a low-poly humanoid figure and the ring portal with its floating platforms.</p>
+        <h3 class="ai-tool-name">Gemini</h3>
+        <p>Once I had the concept for my game, I started using Gemini to generate rough sketches of the environments, characters, and tentacles. I then asked Gemini to render the sketches so I could use them as references for 3D model generation.</p>
       </div>
       <div class="ai-grid">
-        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/tripo-01-xl.webp" data-zoom-title="Tripo 3D — Low-poly humanoid" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tripo 3D — Low-poly humanoid">
-          <img src="../assets/img/pica/ai/tripo-01.webp" srcset="../assets/img/pica/ai/tripo-01.webp 1600w, ../assets/img/pica/ai/tripo-01-xl.webp 2354w" sizes="(min-width: 860px) 46vw, 100vw" width="2354" height="1280" alt="Tripo 3D showing a generated low-poly humanoid model from front and side" loading="lazy" decoding="async">
+        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/gemini-01_level1-sketch-xl.webp" data-zoom-title="Gemini — Level 1 sketch" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Gemini — Level 1 sketch">
+          <img src="../assets/img/pica/ai/gemini-01_level1-sketch.webp" width="1600" height="818" alt="Gemini pencil sketch of Level 1: a ring portal above water with floating platforms" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Level 01 · Sketch</span>
         </button>
-        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/tripo-02-xl.webp" data-zoom-title="Tripo 3D — Ring portal and platforms" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tripo 3D — Ring portal and platforms">
-          <img src="../assets/img/pica/ai/tripo-02.webp" srcset="../assets/img/pica/ai/tripo-02.webp 1600w, ../assets/img/pica/ai/tripo-02-xl.webp 2374w" sizes="(min-width: 860px) 46vw, 100vw" width="2374" height="1280" alt="Tripo 3D showing a generated ring portal model with floating platforms" loading="lazy" decoding="async">
+        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/gemini-02_level1-render-xl.webp" data-zoom-title="Gemini — Level 1 render" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Gemini — Level 1 render">
+          <img src="../assets/img/pica/ai/gemini-02_level1-render.webp" width="1600" height="788" alt="Gemini render of Level 1: a glossy ring portal and pastel floating platforms" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Level 01 · Render</span>
+        </button>
+        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/gemini-03_level2-sketch-xl.webp" data-zoom-title="Gemini — Level 2 sketch" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Gemini — Level 2 sketch">
+          <img src="../assets/img/pica/ai/gemini-03_level2-sketch.webp" width="1600" height="873" alt="Gemini pencil sketch of Level 2: curved paths inside a shell toward a ringed portal" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Level 02 · Sketch</span>
+        </button>
+        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/gemini-04_level2-render-xl.webp" data-zoom-title="Gemini — Level 2 render" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Gemini — Level 2 render">
+          <img src="../assets/img/pica/ai/gemini-04_level2-render.webp" width="1600" height="788" alt="Gemini render of Level 2: an iridescent shell interior with a rainbow portal" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Level 02 · Render</span>
+        </button>
+        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/gemini-05_level3-sketch-xl.webp" data-zoom-title="Gemini — Level 3 sketch" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Gemini — Level 3 sketch">
+          <img src="../assets/img/pica/ai/gemini-05_level3-sketch.webp" width="1600" height="873" alt="Gemini pencil sketch of Level 3: the shell breaking apart around the final portal" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Level 03 · Sketch</span>
+        </button>
+        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/gemini-06_level3-render-xl.webp" data-zoom-title="Gemini — Level 3 render" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Gemini — Level 3 render">
+          <img src="../assets/img/pica/ai/gemini-06_level3-render.webp" width="1600" height="798" alt="Gemini render of Level 3: shell fragments floating around a rainbow portal over water" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Level 03 · Render</span>
+        </button>
+      </div>
+      <div class="ai-grid ai-grid--3">
+        <button class="ph ai-shot ai-shot--fit" type="button" data-zoom="../assets/img/pica/ai/gemini-07_character-xl.webp" data-zoom-title="Gemini — Character" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Gemini — Character">
+          <img src="../assets/img/pica/ai/gemini-07_character.webp" width="1600" height="1600" alt="Gemini render of the character: a pale humanoid with cracked skin and flowing tendrils, front and side" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Character</span>
+        </button>
+        <button class="ph ai-shot ai-shot--fit" type="button" data-zoom="../assets/img/pica/ai/gemini-08_tentacles-xl.webp" data-zoom-title="Gemini — Tentacles" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Gemini — Tentacles">
+          <img src="../assets/img/pica/ai/gemini-08_tentacles.webp" width="1370" height="2048" alt="Gemini render of the tentacles: a mass of long flowing strands" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Tentacles</span>
+        </button>
+        <button class="ph ai-shot ai-shot--fit" type="button" data-zoom="../assets/img/pica/ai/gemini-09_fragment-xl.webp" data-zoom-title="Gemini — Fragment" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Gemini — Fragment">
+          <img src="../assets/img/pica/ai/gemini-09_fragment.webp" width="1600" height="1051" alt="Gemini render of the fragment: an iridescent wave-like shell piece" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Fragment</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ai-tool">
+      <div class="ai-tool-text" data-reveal>
+        <h3 class="ai-tool-name">Tripo 3D &amp; Tencent Hunyuan 3D</h3>
+        <p>I first tried importing these images into Tripo 3D, though the results were not quite what I wanted. I switched to Tencent Hunyuan, which did a much better job with the characters and the simple environment in Level 1. For Levels 2 and 3, the environments were more complicated, so I ended up modeling and rendering them myself.</p>
+      </div>
+      <div class="ai-grid">
+        <button class="ph ai-shot ai-shot--wide" type="button" data-zoom="../assets/img/pica/ai/tripo-03_level2-attempt-xl.webp" data-zoom-title="Tripo 3D — Level 2 environment attempt" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tripo 3D — Level 2 environment attempt">
+          <img src="../assets/img/pica/ai/tripo-03_level2-attempt.webp" width="1600" height="877" alt="Tripo 3D generating a Level 2 environment from the Gemini render; the result is rough and fragmented" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Tripo 3D</span>
+        </button>
+        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/tripo-01-xl.webp" data-zoom-title="Tripo 3D — Character attempt" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tripo 3D — Character attempt">
+          <img src="../assets/img/pica/ai/tripo-01.webp" width="1600" height="871" alt="Tripo 3D showing a low-poly character model generated from the Gemini character render" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Tripo 3D</span>
+        </button>
+        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/tripo-02-xl.webp" data-zoom-title="Tripo 3D — Level 1 attempt" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tripo 3D — Level 1 attempt">
+          <img src="../assets/img/pica/ai/tripo-02.webp" width="1600" height="863" alt="Tripo 3D showing a ring portal and platforms generated from the Level 1 render" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Tripo 3D</span>
+        </button>
+        <button class="ph ai-shot ai-shot--wide" type="button" data-zoom="../assets/img/pica/ai/hunyuan-03-xl.webp" data-zoom-title="Tencent Hunyuan 3D — Character" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tencent Hunyuan 3D — Character">
+          <img src="../assets/img/pica/ai/hunyuan-03.webp" width="1600" height="813" alt="Tencent Hunyuan 3D Studio showing the generated character in a T-pose" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Tencent Hunyuan 3D</span>
+        </button>
+        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/hunyuan-02-xl.webp" data-zoom-title="Tencent Hunyuan 3D — Tentacles" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tencent Hunyuan 3D — Tentacles">
+          <img src="../assets/img/pica/ai/hunyuan-02.webp" width="1600" height="810" alt="Tencent Hunyuan 3D Studio showing the generated tentacle model" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Tencent Hunyuan 3D</span>
+        </button>
+        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/hunyuan-01-xl.webp" data-zoom-title="Tencent Hunyuan 3D — Fragment" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tencent Hunyuan 3D — Fragment">
+          <img src="../assets/img/pica/ai/hunyuan-01.webp" width="1600" height="818" alt="Tencent Hunyuan 3D Studio showing the generated iridescent fragment model" loading="lazy" decoding="async">
+          <span class="ph-chip mono">Tencent Hunyuan 3D</span>
         </button>
       </div>
     </div>
 
     <div class="ai-tool ai-tool--text-only">
       <div class="ai-tool-text" data-reveal>
-        <h3 class="ai-tool-name">Codex</h3>
-        <p>I used Codex to assist with gameplay scripting in Unity, including character movement and jumping, UI interactions, and the trigger logic for the tentacles.</p>
+        <h3 class="ai-tool-name">ChatGPT Codex</h3>
+        <p>I used ChatGPT Codex to help with rigging the characters and tentacles. I used Codex for gameplay scripting in Unity as well, including character movement, jumping, UI interactions, and setting up when and how the tentacles are triggered.</p>
       </div>
     </div>
   </section>
