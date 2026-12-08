@@ -24,6 +24,25 @@
 
   <script src="../assets/js/vendor/lenis.min.js" defer></script>
   <script src="../assets/js/main.js" defer></script>
+  <style>
+    .pj-ai .ai-tool { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 20px; margin-bottom: clamp(40px, 5vw, 72px); }
+    .pj-ai .ai-tool-text { grid-column: 1 / span 4; }
+    .pj-ai .ai-grid { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); align-content: start; }
+    .pj-ai .ai-shot--wide { grid-column: 1 / -1; }
+    .pj-ai .ai-tool--text-only .ai-tool-text { grid-column: 1 / span 8; }
+    .pj-ai .ai-tool--text-only { margin-bottom: 0; }
+    .pj-ai .ai-tool-name { margin: 0 0 12px; font-family: var(--display); font-weight: 700; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.15; }
+    .pj-ai .ai-tool-text p { margin: 0; color: var(--muted); font-size: clamp(15px, 1.15vw, 17px); line-height: 1.6; }
+    .pj-ai .ph { height: auto; background: #111; }
+    .pj-ai .ph img { display: block; width: 100%; height: auto; transition: transform 1.2s var(--ease); }
+    .pj-ai .ph:hover img { transform: scale(1.03); }
+    @media (max-width: 860px) {
+      .pj-ai .ai-tool-text, .pj-ai .ai-grid, .pj-ai .ai-tool--text-only .ai-tool-text { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .pj-ai .ai-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body class="project theme-pica">
 
@@ -108,6 +127,54 @@
       <span class="mono">Play the game</span>
       <span class="pj-play-url">yanchenguo.itch.io/pica <span class="arrow">↗</span></span>
     </a>
+  </section>
+
+  <!-- AI usage：Hunyuan 3D 和 Tripo 3D 生成 3D 模型的截图 -->
+  <section class="pj-chapter pj-ai" id="ai-usage" aria-labelledby="ai-usage-title">
+    <div class="pj-ch-head" data-reveal>
+      <h2 class="pj-ch-title" id="ai-usage-title">AI Usage</h2>
+      <span class="pj-ch-no mono">3D models · Scripting</span>
+    </div>
+
+    <div class="ai-tool">
+      <div class="ai-tool-text" data-reveal>
+        <h3 class="ai-tool-name">Tencent Hunyuan 3D</h3>
+        <p>We used Tencent Hunyuan 3D to generate 3D models from our images, including the iridescent shell fragment, the tentacle forms and the humanoid figure.</p>
+      </div>
+      <div class="ai-grid ai-grid--3">
+        <button class="ph ai-shot ai-shot--wide" type="button" data-zoom="../assets/img/pica/ai/hunyuan-01-xl.webp" data-zoom-title="Tencent Hunyuan 3D — Shell fragment" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tencent Hunyuan 3D — Shell fragment">
+          <img src="../assets/img/pica/ai/hunyuan-01.webp" srcset="../assets/img/pica/ai/hunyuan-01.webp 1600w, ../assets/img/pica/ai/hunyuan-01-xl.webp 2934w" sizes="(min-width: 860px) 46vw, 100vw" width="2934" height="1500" alt="Tencent Hunyuan 3D Studio generating an iridescent shell fragment model from an image" loading="lazy" decoding="async">
+        </button>
+        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/hunyuan-02-xl.webp" data-zoom-title="Tencent Hunyuan 3D — Tentacle forms" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tencent Hunyuan 3D — Tentacle forms">
+          <img src="../assets/img/pica/ai/hunyuan-02.webp" srcset="../assets/img/pica/ai/hunyuan-02.webp 1600w, ../assets/img/pica/ai/hunyuan-02-xl.webp 2932w" sizes="(min-width: 860px) 46vw, 100vw" width="2932" height="1484" alt="Tencent Hunyuan 3D Studio showing a generated model of long flowing tentacle strands" loading="lazy" decoding="async">
+        </button>
+        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/hunyuan-03-xl.webp" data-zoom-title="Tencent Hunyuan 3D — Humanoid figure" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tencent Hunyuan 3D — Humanoid figure">
+          <img src="../assets/img/pica/ai/hunyuan-03.webp" srcset="../assets/img/pica/ai/hunyuan-03.webp 1600w, ../assets/img/pica/ai/hunyuan-03-xl.webp 2521w" sizes="(min-width: 860px) 46vw, 100vw" width="2521" height="1280" alt="Tencent Hunyuan 3D Studio showing a generated humanoid figure in a T-pose" loading="lazy" decoding="async">
+        </button>
+      </div>
+    </div>
+
+    <div class="ai-tool">
+      <div class="ai-tool-text" data-reveal>
+        <h3 class="ai-tool-name">Tripo 3D</h3>
+        <p>Tripo 3D also helped with generating 3D models, including a low-poly humanoid figure and the ring portal with its floating platforms.</p>
+      </div>
+      <div class="ai-grid">
+        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/tripo-01-xl.webp" data-zoom-title="Tripo 3D — Low-poly humanoid" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tripo 3D — Low-poly humanoid">
+          <img src="../assets/img/pica/ai/tripo-01.webp" srcset="../assets/img/pica/ai/tripo-01.webp 1600w, ../assets/img/pica/ai/tripo-01-xl.webp 2354w" sizes="(min-width: 860px) 46vw, 100vw" width="2354" height="1280" alt="Tripo 3D showing a generated low-poly humanoid model from front and side" loading="lazy" decoding="async">
+        </button>
+        <button class="ph ai-shot" type="button" data-zoom="../assets/img/pica/ai/tripo-02-xl.webp" data-zoom-title="Tripo 3D — Ring portal and platforms" data-cursor="Zoom" data-reveal="clip" aria-label="Enlarge: Tripo 3D — Ring portal and platforms">
+          <img src="../assets/img/pica/ai/tripo-02.webp" srcset="../assets/img/pica/ai/tripo-02.webp 1600w, ../assets/img/pica/ai/tripo-02-xl.webp 2374w" sizes="(min-width: 860px) 46vw, 100vw" width="2374" height="1280" alt="Tripo 3D showing a generated ring portal model with floating platforms" loading="lazy" decoding="async">
+        </button>
+      </div>
+    </div>
+
+    <div class="ai-tool ai-tool--text-only">
+      <div class="ai-tool-text" data-reveal>
+        <h3 class="ai-tool-name">Codex</h3>
+        <p>I used Codex to assist with gameplay scripting in Unity, including character movement and jumping, UI interactions, and the trigger logic for the tentacles.</p>
+      </div>
+    </div>
   </section>
 
 </main>
